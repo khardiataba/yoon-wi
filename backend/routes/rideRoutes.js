@@ -146,7 +146,7 @@ router.post("/estimate", authMiddleware, requireVerified, async (req, res) => {
     const isBus = rideMode === "bus_student"
     const suggestedPrice = isBus
       ? computeStudentBusFare(normalizeStudentBusZone(busZone))
-      : computeRideFare(estimate.distanceKm, estimate.durationMin)
+      : computeRideFare(estimate.distanceKm, estimate.durationMin, req.body?.vehicleType)
     const commission = rideCommission(suggestedPrice)
 
     return res.json({
@@ -173,7 +173,7 @@ router.post("/", authMiddleware, requireVerified, async (req, res) => {
     const estimate = await buildRouteEstimate(validation.pickup, validation.destination)
     const finalPrice = isBus
       ? computeStudentBusFare(normalizeStudentBusZone(busZone))
-      : computeRideFare(estimate.distanceKm, estimate.durationMin)
+      : computeRideFare(estimate.distanceKm, estimate.durationMin, vehicleType)
 
     if (!Number.isFinite(Number(finalPrice)) || Number(finalPrice) <= 0) {
       return res.status(400).json({ message: "Tarif de course invalide" })

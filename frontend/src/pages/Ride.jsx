@@ -127,9 +127,9 @@ const Ride = () => {
 
   const updatePriceForVehicle = (nextBasePrice, nextVehicleType) => {
     const vehicleOption = getVehicleOption(nextVehicleType)
-    const calculatedPrice = Math.max(vehicleOption.minPrice, Math.round((Number(nextBasePrice) || 0) * vehicleOption.multiplier))
-    const commission = computeCommissionPreview(calculatedPrice)
-    setPrice(calculatedPrice)
+    const baseAmount = Math.max(vehicleOption.minPrice, Number(nextBasePrice) || vehicleOption.minPrice)
+    const commission = computeCommissionPreview(baseAmount)
+    setPrice(baseAmount)
     setAppCommissionPercent(commission.appCommissionPercent)
     setAppCommissionAmount(commission.appCommissionAmount)
     setDriverNetAmount(commission.providerNetAmount)
@@ -145,7 +145,8 @@ const Ride = () => {
         pickup,
         destination,
         rideMode: "standard",
-        busZone: ""
+        busZone: "",
+        vehicleType
       })
 
       const nextDistance = response.data.distanceKm ?? null
@@ -230,7 +231,7 @@ const Ride = () => {
   useEffect(() => {
     refreshEstimate()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pickup, destination])
+  }, [pickup, destination, vehicleType])
 
   useEffect(() => {
     updatePriceForVehicle(basePrice, vehicleType)
@@ -526,15 +527,6 @@ const Ride = () => {
                   <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[#62809a]">Votre choix</div>
                   <div className="mt-1 text-sm font-bold text-[#165c96]">{selectedVehicle.label}</div>
                 </div>
-              </div>
-
-              <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
-                <span className="min-w-0 break-words rounded-full bg-[#f2f6fb] px-3 py-2 text-[#165c96]">
-                  Part appli: {appCommissionPercent}% ({appCommissionAmount.toLocaleString()} F)
-                </span>
-                <span className="min-w-0 break-words rounded-full bg-[#edf9f1] px-3 py-2 text-[#178b55]">
-                  Net chauffeur: {driverNetAmount.toLocaleString()} F
-                </span>
               </div>
 
               <div className="mt-4">

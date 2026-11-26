@@ -7,6 +7,12 @@ const STUDENT_BUS_FARES = {
   ville: 200
 }
 
+const VEHICLE_FARE_CONFIG = {
+  Moto: { multiplier: 0.72, minimum: 1200 },
+  Voiture: { multiplier: 1, minimum: 1800 },
+  Utilitaire: { multiplier: 1.35, minimum: 2800 }
+}
+
 const normalizeStudentBusZone = (value) => {
   const zone = String(value || "").trim().toLowerCase()
   if (!zone) return null
@@ -21,21 +27,25 @@ const computeStudentBusFare = (zone) => {
   return STUDENT_BUS_FARES[normalized]
 }
 
-const computeRideFare = (distanceKm = 0, durationMin = 0) => {
+const normalizeVehicleType = (vehicleType) => {
+  const normalized = String(vehicleType || "").trim()
+  return VEHICLE_FARE_CONFIG[normalized] ? normalized : "Voiture"
+}
+
+const computeRideFare = (distanceKm = 0, durationMin = 0, vehicleType = "Voiture") => {
   const safeDistance = Math.max(0, Number(distanceKm) || 0)
   const safeDuration = Math.max(0, Number(durationMin) || 0)
+  const normalizedVehicle = normalizeVehicleType(vehicleType)
+  const config = VEHICLE_FARE_CONFIG[normalizedVehicle]
 
-  // Based on local market rates and Saint-Louis pricing:
-  // economy starts around 500-570 FCFA and then roughly 81-100 FCFA/km.
-  // We keep Saint-Louis noticeably softer than the previous app formula.
   const baseFare = 900
   const includedKm = 1.2
   const extraKm = Math.max(0, safeDistance - includedKm)
   const distanceComponent = extraKm * 220
   const timeComponent = safeDuration * 18
-  const rawFare = baseFare + distanceComponent + timeComponent
+  const rawFare = (baseFare + distanceComponent + timeComponent) * config.multiplier
 
-  return Math.max(1200, roundToNearestHundred(rawFare))
+  return Math.max(config.minimum, roundToNearestHundred(rawFare))
 }
 
 const attachCommission = (grossAmount, percent) => {

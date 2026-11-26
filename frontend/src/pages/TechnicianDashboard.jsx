@@ -562,7 +562,7 @@ const TechnicianDashboard = ({ variant: forcedVariant }) => {
             <section className="ndar-card rounded-[30px] p-5">
               <div className="mb-4">
                 <h2 className="font-['Sora'] text-xl font-bold text-[#16324f]">Mes revenus</h2>
-                <p className="text-sm text-[#5a8fd1]">Vue rapide de vos gains, de la part appliquee et de votre net.</p>
+                <p className="text-sm text-[#5a8fd1]">Vue rapide de vos revenus terminés.</p>
               </div>
               <div className="mb-4 rounded-[24px] border border-[#e5d6b7] bg-[#fff8ea] p-4">
                 <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8b6d2f]">Crédit commission</div>
@@ -576,23 +576,13 @@ const TechnicianDashboard = ({ variant: forcedVariant }) => {
                   <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5f7894]">Total brut</div>
                   <div className="mt-2 font-['Sora'] text-2xl font-bold text-[#1260a1]">{revenue.totalGross.toLocaleString()} F</div>
                 </div>
-                <div className="rounded-[24px] bg-[linear-gradient(180deg,#fff7eb_0%,#f4ead9_100%)] p-4">
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8b6d2f]">Part appliquee</div>
-                  <div className="mt-2 font-['Sora'] text-2xl font-bold text-[#a97a18]">{revenue.totalCommission.toLocaleString()} F</div>
-                </div>
                 <div className="rounded-[24px] bg-[linear-gradient(180deg,#eefaf2_0%,#e3f5ea_100%)] p-4">
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#4e8a67]">Net prestataire</div>
-                  <div className="mt-2 font-['Sora'] text-2xl font-bold text-[#178b55]">{revenue.totalNet.toLocaleString()} F</div>
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#4e8a67]">Aujourd'hui</div>
+                  <div className="mt-2 font-['Sora'] text-2xl font-bold text-[#178b55]">{revenue.todayNet.toLocaleString()} F</div>
                 </div>
-              </div>
-              <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                <div className="rounded-[22px] bg-white px-4 py-4 shadow-[0_10px_22px_rgba(8,35,62,0.06)]">
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5a8fd1]\">Aujourd'hui</div>
-                  <div className="mt-2 font-semibold text-[#16324f]">{revenue.todayNet.toLocaleString()} F net</div>
-                </div>
-                <div className="rounded-[22px] bg-white px-4 py-4 shadow-[0_10px_22px_rgba(8,35,62,0.06)]">
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5a8fd1]\">7 derniers jours</div>
-                  <div className="mt-2 font-semibold text-[#16324f]">{revenue.weekNet.toLocaleString()} F net</div>
+                <div className="rounded-[24px] bg-[linear-gradient(180deg,#fffdfa_0%,#f7f0e5_100%)] p-4">
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8b6d2f]">7 derniers jours</div>
+                  <div className="mt-2 font-['Sora'] text-2xl font-bold text-[#a97a18]">{revenue.weekNet.toLocaleString()} F</div>
                 </div>
               </div>
             </section>
@@ -635,11 +625,7 @@ const TechnicianDashboard = ({ variant: forcedVariant }) => {
                             </div>
                           )}
                           <div className="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
-                            <span className="rounded-full bg-[#edf5fb] px-3 py-2 text-[#1260a1]">Commission: {req.appCommissionPercent || 10}% apres cloture</span>
-                            <span className="rounded-full bg-[#eefaf2] px-3 py-2 text-[#178b55]">Net prestataire: {(req.providerNetAmount || Math.max(0, (req.price || 0) - (req.appCommissionAmount || 0))).toLocaleString()} F</span>
-                          </div>
-                          <div className="mt-2 text-xs font-semibold text-[#70839a]">
-                            Paiement commission: par crédit prépayé Wave/OM au {commissionPaymentNumber}
+                            {/* Les détails financiers internes sont réservés au suivi comptable. */}
                           </div>
                         </div>
                         <div className="flex flex-col gap-2">
@@ -714,8 +700,7 @@ const TechnicianDashboard = ({ variant: forcedVariant }) => {
                             )}
                           </div>
                           <div className="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
-                            <span className="rounded-full bg-[#edf5fb] px-3 py-2 text-[#1260a1]">Commission credit: {req.appCommissionPercent || 10}% ({(req.appCommissionAmount || 0).toLocaleString()} F)</span>
-                            <span className="rounded-full bg-[#eefaf2] px-3 py-2 text-[#178b55]">Net prestataire: {(req.providerNetAmount || Math.max(0, (req.price || 0) - (req.appCommissionAmount || 0))).toLocaleString()} F</span>
+                            {/* Les détails financiers internes sont réservés au suivi comptable. */}
                           </div>
                           <div className="mt-2 text-xs font-semibold text-[#70839a]">
                             Déduction automatique sur crédit commission à la clôture.
@@ -795,7 +780,7 @@ const TechnicianDashboard = ({ variant: forcedVariant }) => {
                         <div className="mt-4 rounded-[22px] bg-[linear-gradient(180deg,#f8fbff_0%,#f3f8fc_100%)] p-4">
                           <div className="mb-3 rounded-2xl border border-[#dce7f0] bg-white px-4 py-3">
                             <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5a8fd1]">Cloture avec credit commission</div>
-                            <div className="mt-1 font-['Sora'] text-lg font-bold text-[#16324f]">{Number(req.appCommissionAmount || 0).toLocaleString()} F</div>
+                            <div className="mt-1 font-['Sora'] text-lg font-bold text-[#16324f]">Montant final confirmé</div>
                             <div className="mt-2 text-sm text-[#5f7184]">
                               Ce montant sera deduit automatiquement de votre credit. Recharge Wave/OM: {commissionPaymentNumber}.
                             </div>

@@ -35,18 +35,24 @@ const createMapIcon = (iconType, background) =>
     iconAnchor: [19, 19]
   })
 
-const pickupIcon = createMapIcon("pin", "#165c96")
+const pickupIcon = createMapIcon("pin", "#1260a1")
 const destinationIcon = createMapIcon("flag", "#18c56e")
 const carIcon = createMapIcon("car", "#d7ae49")
+const deviceIcon = L.divIcon({
+  html: '<div class="yoonwi-device-marker"><span></span></div>',
+  className: "yoonwi-device-marker-wrap",
+  iconSize: [42, 42],
+  iconAnchor: [21, 21]
+})
 const MAPBOX_TOKEN = String(import.meta.env.VITE_MAPBOX_TOKEN || "").trim()
 
 const MAPBOX_STYLE = import.meta.env.VITE_MAPBOX_STYLE || "mapbox/navigation-day-v1"
 const mapTileUrl = MAPBOX_TOKEN
   ? `https://api.mapbox.com/styles/v1/${MAPBOX_STYLE}/tiles/256/{z}/{x}/{y}@2x?access_token=${MAPBOX_TOKEN}`
-  : "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+  : "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
 const mapAttribution = MAPBOX_TOKEN
   ? "&copy; Mapbox &copy; OpenStreetMap"
-  : '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  : '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
 
 const reverseGeocodeLocation = async (lat, lng) => {
   try {
@@ -162,14 +168,22 @@ const MapPicker = ({
   )
 
   useEffect(() => {
-    navigator.geolocation.getCurrentPosition(
+    if (!navigator.geolocation) return
+
+    const watchId = navigator.geolocation.watchPosition(
       (position) => {
-        const { latitude, longitude } = position.coords
-        setUserPosition({ lat: latitude, lng: longitude })
+        setDevicePosition((current) => ({
+          lat: Number(position.coords.latitude),
+          lng: Number(position.coords.longitude),
+          name: current?.name || "Ma position",
+          address: current?.address || "Position GPS détectée"
+        }))
       },
       () => null,
-      { enableHighAccuracy: true, timeout: 5000, maximumAge: 0 }
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 5000 }
     )
+
+    return () => navigator.geolocation.clearWatch(watchId)
   }, [])
 
   return (
@@ -200,7 +214,7 @@ const MapPicker = ({
       <MapContainer
         center={devicePosition ? [devicePosition.lat, devicePosition.lng] : (center ? [center.lat, center.lng] : [16.0244, -16.5015])}
         zoom={14}
-        zoomControl={false}
+        zoomControl={true}
         style={{ height: "100%", width: "100%" }}
       >
         <TileLayer
@@ -221,7 +235,7 @@ const MapPicker = ({
         {devicePosition && (
           <Marker
             position={[devicePosition.lat, devicePosition.lng]}
-            icon={createMapIcon("dot", "#2f80ed")}
+            icon={deviceIcon}
             title="Ma position GPS"
           />
         )}
@@ -232,8 +246,8 @@ const MapPicker = ({
 
         {Array.isArray(routeGeometry) && routeGeometry.length > 1 && (
           <>
-            <Polyline positions={routeGeometry} pathOptions={{ color: "#ffffff", weight: 12, opacity: 0.92 }} />
-            <Polyline positions={routeGeometry} pathOptions={{ color: "#0868c7", weight: 7, opacity: 0.96, lineCap: "round", lineJoin: "round" }} />
+            <Polyline positions={routeGeometry} pathOptions={{ color: "#fffaf2", weight: 14, opacity: 0.96, lineCap: "round", lineJoin: "round" }} />
+            <Polyline positions={routeGeometry} pathOptions={{ color: "#1260a1", weight: 8, opacity: 1, lineCap: "round", lineJoin: "round", className: "yoonwi-route-line" }} />
           </>
         )}
 

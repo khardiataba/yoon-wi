@@ -252,7 +252,47 @@ button {
 }
 
 .yoonwi-map-tiles {
-  filter: saturate(1.18) hue-rotate(180deg) brightness(1.03) contrast(1.02);
+  filter: saturate(0.92) contrast(1.04) brightness(1.02) sepia(0.04);
+}
+
+.yoonwi-device-marker-wrap {
+  background: transparent;
+  border: 0;
+}
+
+.yoonwi-device-marker {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: rgba(18, 96, 161, 0.16);
+  border: 1px solid rgba(18, 96, 161, 0.28);
+}
+
+.yoonwi-device-marker::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 999px;
+  background: rgba(18, 96, 161, 0.12);
+  animation: yoonwiGpsPulse 2s ease-out infinite;
+}
+
+.yoonwi-device-marker span {
+  position: relative;
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #1260a1;
+  border: 4px solid #fffaf2;
+  box-shadow: 0 6px 16px rgba(18, 96, 161, 0.38);
+}
+
+.yoonwi-route-line {
+  filter: drop-shadow(0 3px 5px rgba(10, 55, 96, 0.25));
 }
 
 @keyframes premiumMenuIn {
@@ -264,6 +304,12 @@ button {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
+}
+
+@keyframes yoonwiGpsPulse {
+  0% { transform: scale(0.75); opacity: 1; }
+  70% { transform: scale(1.55); opacity: 0; }
+  100% { transform: scale(1.55); opacity: 0; }
 }
 
 .leaflet-container {
@@ -292,7 +338,31 @@ button {
 }
 
 .leaflet-control-container {
-  display: none;
+  z-index: 1002;
+}
+
+.yoonwi-map-shell .leaflet-top.leaflet-left {
+  top: auto;
+  bottom: 18px;
+  left: 12px;
+}
+
+.yoonwi-map-shell .leaflet-control-zoom {
+  border: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 12px 28px rgba(8, 35, 62, 0.16);
+}
+
+.yoonwi-map-shell .leaflet-control-zoom a {
+  width: 38px;
+  height: 38px;
+  line-height: 38px;
+  border: 0;
+  color: #1260a1;
+  background: rgba(255, 250, 242, 0.96);
+  font-family: Poppins, sans-serif;
+  font-weight: 800;
 }
 
 .leaflet-popup-content-wrapper,

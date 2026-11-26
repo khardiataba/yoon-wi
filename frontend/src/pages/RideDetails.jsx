@@ -100,7 +100,7 @@ export default function RideDetails() {
         ? "En cours"
         : ride.status === "completed"
           ? "Terminee"
-        : "En attente"
+          : "En attente"
 
   const ridePaymentStatus = String(ride.paymentStatus || "pending")
   const isClient = String(ride?.userId?._id || ride?.userId || "") === String(user?._id || "")
@@ -157,7 +157,7 @@ export default function RideDetails() {
                 {ridePaymentStatus === "paid" ? "Réglé" : "En attente"}
               </div>
               <div className="mt-1 text-xs text-[#70839a]">
-                Commission app: {Number(ride.appCommissionPercent || 10)}% ({Number(ride.appCommissionAmount || 0).toLocaleString()} FCFA)
+                {/* Les détails financiers internes ne sont pas affichés aux clients. */}
               </div>
             </div>
           </div>

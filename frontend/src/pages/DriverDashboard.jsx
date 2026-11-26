@@ -272,23 +272,13 @@ const DriverDashboard = () => {
                   <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5f7894]">Total brut</div>
                   <div className="mt-2 font-['Sora'] text-2xl font-bold text-[#1260a1]">{revenue.totalGross.toLocaleString()} F</div>
                 </div>
-                <div className="rounded-[24px] bg-[linear-gradient(180deg,#fff7eb_0%,#f4ead9_100%)] p-4">
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8b6d2f]">Part appliquee</div>
-                  <div className="mt-2 font-['Sora'] text-2xl font-bold text-[#a97a18]">{revenue.totalCommission.toLocaleString()} F</div>
-                </div>
                 <div className="rounded-[24px] bg-[linear-gradient(180deg,#eefaf2_0%,#e3f5ea_100%)] p-4">
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#4e8a67]">Net chauffeur</div>
-                  <div className="mt-2 font-['Sora'] text-2xl font-bold text-[#178b55]">{revenue.totalNet.toLocaleString()} F</div>
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#4e8a67]">Aujourd'hui</div>
+                  <div className="mt-2 font-['Sora'] text-2xl font-bold text-[#178b55]">{revenue.todayNet.toLocaleString()} F</div>
                 </div>
-              </div>
-              <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                <div className="rounded-[22px] bg-white px-4 py-4 shadow-[0_10px_22px_rgba(8,35,62,0.06)]">
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5a8fd1]">Aujourd'hui</div>
-                  <div className="mt-2 font-semibold text-[#16324f]">{revenue.todayNet.toLocaleString()} F net</div>
-                </div>
-                <div className="rounded-[22px] bg-white px-4 py-4 shadow-[0_10px_22px_rgba(8,35,62,0.06)]">
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5a8fd1]">7 derniers jours</div>
-                  <div className="mt-2 font-semibold text-[#16324f]">{revenue.weekNet.toLocaleString()} F net</div>
+                <div className="rounded-[24px] bg-[linear-gradient(180deg,#fffdfa_0%,#f7f0e5_100%)] p-4">
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8b6d2f]">7 derniers jours</div>
+                  <div className="mt-2 font-['Sora'] text-2xl font-bold text-[#a97a18]">{revenue.weekNet.toLocaleString()} F</div>
                 </div>
               </div>
             </section>
@@ -316,10 +306,6 @@ const DriverDashboard = () => {
                           <div className="mt-2 flex gap-3 text-xs text-[#5a8fd1]">
                             <span>{ride.distanceKm ? `${ride.distanceKm} km` : "Distance en calcul"}</span>
                             <span>{ride.durationMin ? `${ride.durationMin} min` : "Temps estime"}</span>
-                          </div>
-                          <div className="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
-                            <span className="rounded-full bg-[#edf5fb] px-3 py-2 text-[#1260a1]">Commission appli: {ride.appCommissionPercent || 10}% ({(ride.appCommissionAmount || 0).toLocaleString()} F)</span>
-                            <span className="rounded-full bg-[#eefaf2] px-3 py-2 text-[#178b55]">Net chauffeur: {(ride.providerNetAmount || Math.max(0, (ride.price || 0) - (ride.appCommissionAmount || 0))).toLocaleString()} F</span>
                           </div>
                         </div>
                         <div className="text-right">
@@ -356,8 +342,6 @@ const DriverDashboard = () => {
                           <div className="font-semibold text-[#16324f]">{ride.vehicleType}</div>
                           <div className="mt-1 text-sm text-[#5a8fd1]">{formatRideLabel(ride)}</div>
                           <div className="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
-                            <span className="rounded-full bg-[#edf5fb] px-3 py-2 text-[#1260a1]">Commission appli: {ride.appCommissionPercent || 10}% ({(ride.appCommissionAmount || 0).toLocaleString()} F)</span>
-                            <span className="rounded-full bg-[#eefaf2] px-3 py-2 text-[#178b55]">Net chauffeur: {(ride.providerNetAmount || Math.max(0, (ride.price || 0) - (ride.appCommissionAmount || 0))).toLocaleString()} F</span>
                           </div>
                         </div>
                         <span className="rounded-full bg-[#eefaf2] px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-[#178b55]">{ride.status}</span>
