@@ -15,15 +15,8 @@ const Notifications = () => {
       setLoading(true)
       setError(null)
       const response = await notificationAPI.getNotifications()
-      console.log('OK Notifications chargées:', response.data)
       setNotifications(response.data)
     } catch (err) {
-      console.error('❌ Erreur chargement notifications:', {
-        status: err.response?.status,
-        message: err.response?.data?.message,
-        errorMsg: err.message,
-        debugURL: err.debugURL
-      })
       setError(
         err.response?.status === 401
           ? 'Session expirée. Veuillez vous reconnecter.'

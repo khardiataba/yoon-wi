@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { MapContainer, Marker, Polyline, TileLayer, useMap, useMapEvents } from "react-leaflet"
 import L from "leaflet"
 import "leaflet/dist/leaflet.css"
@@ -122,6 +122,37 @@ const MapPicker = ({
   selectionMode = "pickup",
   extraMarkers = []
 }) => {
+  const [locating, setLocating] = useState(false)
+  const [gpsMessage, setGpsMessage] = useState("")
+  const [devicePosition, setDevicePosition] = useState(null)
+
+  const locateUser = () => {
+    if (!navigator.geolocation) {
+      setGpsMessage("Le GPS n'est pas disponible sur cet appareil.")
+      return
+    }
+
+    setLocating(true)
+    setGpsMessage("Recherche de votre position...")
+    navigator.geolocation.getCurrentPosition(
+      async (position) => {
+        const lat = Number(position.coords.latitude)
+        const lng = Number(position.coords.longitude)
+        const geocoded = await reverseGeocodeLocation(lat, lng)
+        const location = { lat, lng, ...geocoded }
+        setDevicePosition(location)
+        setGpsMessage("Position GPS trouvée.")
+        setLocating(false)
+        if (selectionMode === "pickup" && onSelectPickup) onSelectPickup(location)
+      },
+      () => {
+        setGpsMessage("Autorisez la localisation pour utiliser le GPS.")
+        setLocating(false)
+      },
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 5000 }
+    )
+  }
+
   const markers = useMemo(
     () => ({
       pickup: initialPickup || null,
@@ -129,6 +160,17 @@ const MapPicker = ({
     }),
     [initialDestination, initialPickup]
   )
+
+  useEffect(() => {
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const { latitude, longitude } = position.coords
+        setUserPosition({ lat: latitude, lng: longitude })
+      },
+      () => null,
+      { enableHighAccuracy: true, timeout: 5000, maximumAge: 0 }
+    )
+  }, [])
 
   return (
     <div className="yoonwi-map-shell relative h-full w-full overflow-hidden rounded-[28px]">
@@ -138,8 +180,25 @@ const MapPicker = ({
         </div>
       )}
 
+      <button
+        type="button"
+        onClick={locateUser}
+        disabled={locating}
+        title="Me positionner avec le GPS"
+        className="absolute right-3 top-3 z-[1002] flex h-11 items-center gap-2 rounded-full bg-white px-3 text-xs font-bold text-[#1260a1] shadow-lg disabled:opacity-70"
+      >
+        <span aria-hidden="true">●</span>
+        {locating ? "Localisation..." : "Ma position"}
+      </button>
+
+      {gpsMessage && (
+        <div className="absolute bottom-14 left-3 z-[1002] max-w-[260px] rounded-full bg-[#16324f]/92 px-3 py-2 text-[11px] font-semibold text-white shadow-lg">
+          {gpsMessage}
+        </div>
+      )}
+
       <MapContainer
-        center={center ? [center.lat, center.lng] : [16.0244, -16.5015]}
+        center={devicePosition ? [devicePosition.lat, devicePosition.lng] : (center ? [center.lat, center.lng] : [16.0244, -16.5015])}
         zoom={14}
         zoomControl={false}
         style={{ height: "100%", width: "100%" }}
@@ -152,7 +211,20 @@ const MapPicker = ({
           maxZoom={20}
         />
 
-        <ChangeView center={center} pickup={markers.pickup} destination={markers.destination} routeGeometry={routeGeometry} />
+        <ChangeView
+          center={devicePosition || center}
+          pickup={markers.pickup}
+          destination={markers.destination}
+          routeGeometry={routeGeometry}
+        />
+
+        {devicePosition && (
+          <Marker
+            position={[devicePosition.lat, devicePosition.lng]}
+            icon={createMapIcon("dot", "#2f80ed")}
+            title="Ma position GPS"
+          />
+        )}
 
         {driverPosition && (
           <Marker position={[driverPosition.lat, driverPosition.lng]} icon={carIcon} />

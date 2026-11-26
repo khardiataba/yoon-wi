@@ -105,7 +105,10 @@ const normalizeSenegalPhone = (value) => {
   return normalized
 }
 
-const isValidSenegalPhone = (value) => /^\+2217[05678]\d{7}$/.test(normalizeSenegalPhone(value))
+const isValidSenegalPhone = (value) => {
+  const normalized = normalizeSenegalPhone(value)
+  return /^\+2217[05678]\d{7}$/.test(normalized) || /^\+221[1-9]\d{8}$/.test(normalized)
+}
 const isValidPlate = (value) => /^[A-Z]{1,3}-\d{2,4}-[A-Z]{1,3}$/.test(String(value || "").trim().toUpperCase())
 const deliveryServiceCategories = new Set(["Coursier", "Livraison / Coursier"])
 
@@ -252,6 +255,7 @@ const validateSignupPayload = ({ firstName, lastName, email, password, phone, ro
 }
 
 const serializeUser = (user) => ({
+  _id: user._id,
   id: user._id,
   firstName: user.firstName,
   lastName: user.lastName,

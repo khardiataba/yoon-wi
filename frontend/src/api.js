@@ -95,15 +95,13 @@ api.interceptors.response.use(
     const serverMessage = error.response?.data?.message
 
     if (error.code === "ECONNABORTED" || String(error.message || "").toLowerCase().includes("timeout")) {
-      error.userMessage =
-        "Delai depasse : le serveur ne repond pas assez vite. Si vous etes sur un hebergement gratuit, le premier appel apres une pause peut prendre jusqu'a une minute (demarrage). Reessayez une fois, puis verifiez que le backend tourne et que VITE_API_URL pointe vers la bonne adresse."
-    } else if (error.response?.status === 404 && requestURL) {
-      error.userMessage = `Route introuvable (404): ${requestURL}`
+      error.userMessage = "Le serveur met trop de temps à répondre. Réessayez dans quelques instants."
+    } else if (error.response?.status === 404) {
+      error.userMessage = "Service temporairement indisponible."
     } else {
-      error.userMessage = serverMessage || error.message || fallbackMessage
+      error.userMessage = serverMessage || fallbackMessage
     }
 
-    error.debugURL = requestURL
     return Promise.reject(error)
   }
 )
