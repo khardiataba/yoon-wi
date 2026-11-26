@@ -264,7 +264,7 @@ const DriverDashboard = () => {
                 <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8b6d2f]">Crédit commission</div>
                 <div className="mt-2 font-['Sora'] text-2xl font-bold text-[#9a7a24]">{Number(commissionCredit?.balance || 0).toLocaleString()} F</div>
                 <p className="mt-2 text-sm text-[#6f5a28]">
-                  Recharge Wave ou Orange Money: {commissionCredit?.paymentNumber || "781488070"}. Si ce crédit est à 0, vous ne pouvez plus accepter de courses.
+                  Rechargez votre compte par Wave ou Orange Money. Si ce crédit est à 0, vous ne pouvez plus accepter de courses.
                 </p>
               </div>
               <div className="grid gap-3 sm:grid-cols-3">

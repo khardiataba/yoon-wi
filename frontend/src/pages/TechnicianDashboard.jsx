@@ -71,8 +71,6 @@ const areaCoordinatesByLabel = {
 
 const areaOptions = Object.keys(areaCoordinatesByLabel)
 
-const COMMISSION_PAYMENT_NUMBER = "781488070"
-
 const statusMetaByValue = {
   pending: { label: "A traiter", tone: "bg-[#fff8ea] text-[#9a7a24]" },
   quoted: { label: "Devis envoye", tone: "bg-[#fff7eb] text-[#8b6d2f]" },
@@ -158,7 +156,7 @@ const TechnicianDashboard = ({ variant: forcedVariant }) => {
   const providerFamilyLabel = familyLabels[providerFamily] || "Autres services"
   const commissionCreditBalance = Math.round(Number(commissionCredit?.balance || 0))
   const hasCommissionCredit = commissionCreditBalance > 0
-  const commissionPaymentNumber = commissionCredit?.paymentNumber || COMMISSION_PAYMENT_NUMBER
+  const commissionPaymentNumber = commissionCredit?.paymentNumber || ""
   const locationCenter =
     locationDraft.coordinates ||
     (locationDraft.serviceArea && areaCoordinatesByLabel[locationDraft.serviceArea]) ||

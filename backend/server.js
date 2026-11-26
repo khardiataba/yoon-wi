@@ -139,9 +139,14 @@ const PORT = process.env.PORT || 5000
 const ensureDefaultAdmin = async () => {
   try {
     const User = require("./models/User")
-    const adminEmail = String(process.env.ADMIN_EMAIL || "admin@yoonwi.sn").trim().toLowerCase()
-    const adminPassword = process.env.ADMIN_PASSWORD || "Admin12345!"
-    const adminPhone = process.env.ADMIN_PHONE || "+221771234567"
+    const adminEmail = String(process.env.ADMIN_EMAIL || "").trim().toLowerCase()
+    const adminPassword = String(process.env.ADMIN_PASSWORD || "")
+    const adminPhone = String(process.env.ADMIN_PHONE || "")
+
+    if (!adminEmail || !adminPassword || !adminPhone) {
+      console.warn("Compte administrateur non créé: ADMIN_EMAIL, ADMIN_PASSWORD et ADMIN_PHONE sont requis")
+      return
+    }
 
     const existing = await User.findOne({ email: adminEmail })
     const hashedPassword = await bcrypt.hash(adminPassword, 10)

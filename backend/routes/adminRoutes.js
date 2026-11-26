@@ -3,7 +3,7 @@ const User = require("../models/User")
 const { authMiddleware, requireRole } = require("../middleware/auth")
 
 const router = express.Router()
-const COMMISSION_PAYMENT_NUMBER = "781488070"
+const COMMISSION_PAYMENT_NUMBER = String(process.env.COMMISSION_PAYMENT_NUMBER || "")
 
 const getRequiredDocuments = (user) => {
   const serviceCategory = String(user?.providerDetails?.serviceCategory || "").trim()

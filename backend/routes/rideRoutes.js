@@ -13,7 +13,7 @@ const { validateLocation, validateLocationPair } = require("../utils/locationVal
 const router = express.Router()
 const objectIdRegex = /^[0-9a-fA-F]{24}$/
 const commissionCreditMessage =
-  "Credit commission insuffisant. Rechargez par Wave ou Orange Money au 781488070, puis attendez la validation admin."
+  "Credit commission insuffisant. Rechargez votre compte commission puis attendez la validation administration."
 
 const validateRideId = (req, res, next) => {
   if (!objectIdRegex.test(String(req.params.id || ""))) {

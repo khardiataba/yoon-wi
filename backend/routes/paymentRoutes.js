@@ -6,7 +6,7 @@ const atomicPaymentService = require('../services/atomicPaymentService')
 const { authMiddleware } = require('../middleware/auth')
 const { rideCommission } = require('../utils/pricing')
 
-const COMMISSION_PAYMENT_NUMBER = '781488070'
+const COMMISSION_PAYMENT_NUMBER = String(process.env.COMMISSION_PAYMENT_NUMBER || '')
 
 router.get('/commission-credit', authMiddleware, async (req, res) => {
   try {

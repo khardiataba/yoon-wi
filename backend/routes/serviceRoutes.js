@@ -458,7 +458,7 @@ const ensurePositiveCommissionCredit = (user) => {
     return {
       ok: false,
       balance,
-      message: "Credit commission insuffisant. Rechargez par Wave ou Orange Money au 781488070, puis attendez la validation admin."
+      message: "Credit commission insuffisant. Rechargez votre compte commission puis attendez la validation administration."
     }
   }
   return { ok: true, balance }

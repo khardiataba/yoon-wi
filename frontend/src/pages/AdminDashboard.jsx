@@ -26,7 +26,7 @@ const getBackendOrigin = () => {
 
 const AdminDashboard = () => {
   const [pendingUsers, setPendingUsers] = useState([])
-  const [commissionCredits, setCommissionCredits] = useState({ paymentNumber: "781488070", users: [] })
+  const [commissionCredits, setCommissionCredits] = useState({ paymentNumber: "", users: [] })
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
   const [savingDocumentKey, setSavingDocumentKey] = useState("")
@@ -42,7 +42,7 @@ const AdminDashboard = () => {
         api.get("/admin/commission-credits")
       ])
       setPendingUsers(usersRes.data)
-      setCommissionCredits(creditsRes.data || { paymentNumber: "781488070", users: [] })
+      setCommissionCredits(creditsRes.data || { paymentNumber: "", users: [] })
     } catch (err) {
       setError(err.response?.data?.message || "Erreur de chargement")
     } finally {
